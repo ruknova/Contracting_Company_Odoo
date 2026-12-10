@@ -1,0 +1,77 @@
+<odoo>
+  <record model="res.groups" id="group_crew_engineering">
+    <field name="name">Engineering Crew Planner</field>
+  </record>
+  <record model="res.groups" id="group_site_supervisor">
+    <field name="name">Site Attendance Supervisor</field>
+  </record>
+  <record model="ir.access" id="sa_site_crew_company">
+    <field name="name">sa.site.crew company</field>
+    <field name="model_id" ref="model_sa_site_crew"/>
+    <field name="operation">crud</field>
+    <field name="domain">[('company_id', '=', company_id)]</field>
+  </record>
+  <record model="ir.access" id="sa_site_day_company">
+    <field name="name">sa.site.day company</field>
+    <field name="model_id" ref="model_sa_site_day"/>
+    <field name="operation">crud</field>
+    <field name="domain">[('company_id', '=', company_id)]</field>
+  </record>
+  <record model="ir.access" id="sa_site_day_line_company">
+    <field name="name">sa.site.day.line company</field>
+    <field name="model_id" ref="model_sa_site_day_line"/>
+    <field name="operation">crud</field>
+    <field name="domain">[('company_id', '=', company_id)]</field>
+  </record>
+  <record model="ir.access" id="sa_cost_project_share_company">
+    <field name="name">sa.cost.project.share company</field>
+    <field name="model_id" ref="model_sa_cost_project_share"/>
+    <field name="operation">crud</field>
+    <field name="domain">[('company_id', '=', company_id)]</field>
+  </record>
+  <record model="ir.access" id="sa_site_crew_engineering">
+    <field name="name">sa.site.crew engineering</field>
+    <field name="model_id" ref="model_sa_site_crew"/>
+    <field name="operation">crud</field>
+    <field name="group_id" ref="group_crew_engineering"/>
+  </record>
+  <record model="ir.access" id="sa_site_crew_supervisor">
+    <field name="name">sa.site.crew supervisor</field>
+    <field name="model_id" ref="model_sa_site_crew"/>
+    <field name="operation">r</field>
+    <field name="group_id" ref="group_site_supervisor"/>
+    <field name="domain">[('supervisor_id', '=', user.id)]</field>
+  </record>
+  <record model="ir.access" id="sa_site_day_supervisor">
+    <field name="name">sa.site.day supervisor</field>
+    <field name="model_id" ref="model_sa_site_day"/>
+    <field name="operation">cru</field>
+    <field name="group_id" ref="group_site_supervisor"/>
+    <field name="domain">[('crew_id.supervisor_id', '=', user.id)]</field>
+  </record>
+  <record model="ir.access" id="sa_site_day_line_supervisor">
+    <field name="name">sa.site.day.line supervisor</field>
+    <field name="model_id" ref="model_sa_site_day_line"/>
+    <field name="operation">cru</field>
+    <field name="group_id" ref="group_site_supervisor"/>
+    <field name="domain">[('day_id.crew_id.supervisor_id', '=', user.id)]</field>
+  </record>
+  <record model="ir.access" id="sa_cost_project_share_group_hr_user">
+    <field name="name">sa.cost.project.share group_hr_user</field>
+    <field name="model_id" ref="model_sa_cost_project_share"/>
+    <field name="operation">r</field>
+    <field name="group_id" ref="hr.group_hr_user"/>
+  </record>
+  <record model="ir.access" id="sa_cost_project_share_group_account_invoice">
+    <field name="name">sa.cost.project.share group_account_invoice</field>
+    <field name="model_id" ref="model_sa_cost_project_share"/>
+    <field name="operation">r</field>
+    <field name="group_id" ref="account.group_account_invoice"/>
+  </record>
+  <record model="ir.access" id="sa_cost_project_share_group_account_user">
+    <field name="name">sa.cost.project.share group_account_user</field>
+    <field name="model_id" ref="model_sa_cost_project_share"/>
+    <field name="operation">r</field>
+    <field name="group_id" ref="account.group_account_user"/>
+  </record>
+</odoo>

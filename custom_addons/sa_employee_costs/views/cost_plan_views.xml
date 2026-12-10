@@ -1,0 +1,139 @@
+<odoo>
+    <record id="cost_plan_list" model="ir.ui.view">
+        <field name="name">sa.employee.cost.plan.list</field>
+        <field name="model">sa.employee.cost.plan</field>
+        <field name="arch" type="xml">
+            <list string="Company Cost Plan">
+                <field name="due_date"/>
+                <field name="name"/>
+                <field name="cost_type"/>
+                <field name="employee_id" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total planned"/>
+                <field name="paid_amount" sum="Total recorded as paid"/>
+                <field name="remaining_amount" sum="Total still to pay"/>
+            </list>
+        </field>
+    </record>
+    <record id="cost_plan_form" model="ir.ui.view">
+        <field name="name">sa.employee.cost.plan.form</field>
+        <field name="model">sa.employee.cost.plan</field>
+        <field name="arch" type="xml">
+            <form string="Planned Employee Cost">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Annual medical insurance renewal"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="cost_type"/>
+                            <field name="due_date"/>
+                            <field name="allocation_method"/>
+                            <field name="employee_id" invisible="allocation_method == 'workdays'" options="{'no_create': True}" placeholder="Optional"/>
+                            <field name="period_start" invisible="allocation_method != 'workdays'" required="allocation_method == 'workdays'"/>
+                            <field name="period_end" invisible="allocation_method != 'workdays'" required="allocation_method == 'workdays'"/>
+                            <field name="expected_days" invisible="allocation_method != 'workdays'" required="allocation_method == 'workdays'"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="paid_amount"/>
+                            <field name="remaining_amount"/>
+                            <field name="unallocated_amount"/>
+                        </group>
+                    </group>
+                    <group invisible="allocation_method != 'workdays'">
+                        <field name="covered_ids" domain="[('company_id', '=', company_id)]" options="{'no_create': True}">
+                            <list>
+                                <control><create string="Select Employees"/></control>
+                                <field name="name"/><field name="department_id"/>
+                            </list>
+                        </field>
+                    </group>
+                    <separator string="Calculated Project Shares" invisible="allocation_method != 'workdays'"/>
+                    <field name="project_share_ids" readonly="1" invisible="allocation_method != 'workdays'">
+                        <list create="0" edit="0" delete="0">
+                            <field name="project_id"/><field name="employee_id"/><field name="worked_days"/>
+                            <field name="currency_id" column_invisible="True"/><field name="amount" sum="Allocated total"/>
+                        </list>
+                    </field>
+                    <separator string="Optional Project Allocations" invisible="allocation_method == 'workdays'"/>
+                    <field name="allocation_ids" invisible="allocation_method == 'workdays'" context="{'default_employee_id': employee_id}">
+                        <list editable="bottom">
+                            <field name="company_id" column_invisible="True"/>
+                            <field name="project_id" options="{'no_create': True}"/>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="amount" sum="Allocated total"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cost_plan_search" model="ir.ui.view">
+        <field name="name">sa.employee.cost.plan.search</field>
+        <field name="model">sa.employee.cost.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <filter name="outstanding" string="Still to Pay" domain="[('remaining_amount', '>', 0)]"/>
+                <filter name="due" string="Due Date" date="due_date"/>
+                <separator/>
+                <filter name="category" string="Cost Type" context="{'group_by': 'cost_type'}"/>
+                <filter name="due_month" string="Due Month" context="{'group_by': 'due_date:month'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_employee_cost_plan" model="ir.actions.act_window">
+        <field name="name">Company Cost Plan</field>
+        <field name="res_model">sa.employee.cost.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="cost_plan_search"/>
+        <field name="context">{'search_default_category': 1, 'default_allocation_method': 'workdays'}</field>
+        <field name="help" type="html"><p>Create a planned Iqama, insurance or other employee cost and enter its due date and expected amount.</p></field>
+    </record>
+    <record id="project_employee_cost_list" model="ir.ui.view">
+        <field name="name">sa.employee.cost.allocation.list</field>
+        <field name="model">sa.cost.project.share</field>
+        <field name="arch" type="xml">
+            <list string="Costs by Project" create="0" edit="0" delete="0">
+                <field name="project_id"/>
+                <field name="employee_id"/>
+                <field name="cost_type"/>
+                <field name="plan_id"/>
+                <field name="due_date"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="worked_days" optional="show"/>
+                <field name="amount" sum="Total allocated"/>
+            </list>
+        </field>
+    </record>
+    <record id="project_employee_cost_search" model="ir.ui.view">
+        <field name="name">sa.employee.cost.allocation.search</field>
+        <field name="model">sa.cost.project.share</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="employee_id"/>
+                <field name="cost_type"/>
+                <filter name="due" string="Due Date" date="due_date"/>
+                <separator/>
+                <filter name="project" string="Project" context="{'group_by':'project_id'}"/>
+                <filter name="employee" string="Employee" context="{'group_by':'employee_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_project_employee_costs" model="ir.actions.act_window">
+        <field name="name">Costs by Project</field>
+        <field name="res_model">sa.cost.project.share</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="project_employee_cost_search"/>
+        <field name="context">{'search_default_project': 1, 'search_default_employee': 2}</field>
+        <field name="help" type="html"><p>Project shares appear as supervisors record attendance for covered employees. Manual plan allocations also appear here.</p></field>
+    </record>
+    <menuitem id="employee_cost_plan_menu" name="Company Cost Plan" parent="employee_cost_root"
+              action="action_employee_cost_plan" sequence="1"/>
+    <menuitem id="employee_cost_by_project_menu" name="Costs by Project" parent="employee_cost_root"
+              action="action_project_employee_costs" sequence="2"/>
+</odoo>

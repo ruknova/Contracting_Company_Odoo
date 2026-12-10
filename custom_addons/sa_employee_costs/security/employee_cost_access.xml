@@ -1,0 +1,92 @@
+<odoo>
+    <record id="cost_hr" model="ir.access">
+        <field name="name">Employee costs HR</field>
+        <field name="model_id" ref="model_sa_employee_cost" />
+        <field name="group_id" ref="hr.group_hr_user" />
+        <field name="operation">r</field>
+    </record>
+    <record id="cost_billing" model="ir.access">
+        <field name="name">Employee costs billing</field>
+        <field name="model_id" ref="model_sa_employee_cost" />
+        <field name="group_id" ref="account.group_account_invoice" />
+        <field name="operation">r</field>
+    </record>
+    <record id="cost_accounting" model="ir.access">
+        <field name="name">Employee costs accounting</field>
+        <field name="model_id" ref="model_sa_employee_cost" />
+        <field name="group_id" ref="account.group_account_user" />
+        <field name="operation">r</field>
+    </record>
+    <record id="cost_summary_billing" model="ir.access">
+        <field name="name">Cost summary billing</field>
+        <field name="model_id" ref="model_sa_employee_cost_bill_summary" />
+        <field name="group_id" ref="account.group_account_invoice" />
+        <field name="operation">r</field>
+    </record>
+    <record id="cost_summary_accounting" model="ir.access">
+        <field name="name">Cost summary accounting</field>
+        <field name="model_id" ref="model_sa_employee_cost_bill_summary" />
+        <field name="group_id" ref="account.group_account_user" />
+        <field name="operation">r</field>
+    </record>
+    <record id="cost_plan_hr" model="ir.access">
+        <field name="name">Employee cost plan hr</field>
+        <field name="model_id" ref="model_sa_employee_cost_plan" />
+        <field name="group_id" ref="hr.group_hr_user" />
+        <field name="operation">crud</field>
+    </record>
+    <record id="cost_plan_billing" model="ir.access">
+        <field name="name">Employee cost plan billing</field>
+        <field name="model_id" ref="model_sa_employee_cost_plan" />
+        <field name="group_id" ref="account.group_account_invoice" />
+        <field name="operation">crud</field>
+    </record>
+    <record id="cost_plan_accounting" model="ir.access">
+        <field name="name">Employee cost plan accounting</field>
+        <field name="model_id" ref="model_sa_employee_cost_plan" />
+        <field name="group_id" ref="account.group_account_user" />
+        <field name="operation">crud</field>
+    </record>
+    <record id="cost_allocation_hr" model="ir.access">
+        <field name="name">Employee cost allocation hr</field>
+        <field name="model_id" ref="model_sa_employee_cost_allocation" />
+        <field name="group_id" ref="hr.group_hr_user" />
+        <field name="operation">crud</field>
+    </record>
+    <record id="cost_allocation_billing" model="ir.access">
+        <field name="name">Employee cost allocation billing</field>
+        <field name="model_id" ref="model_sa_employee_cost_allocation" />
+        <field name="group_id" ref="account.group_account_invoice" />
+        <field name="operation">crud</field>
+    </record>
+    <record id="cost_allocation_accounting" model="ir.access">
+        <field name="name">Employee cost allocation accounting</field>
+        <field name="model_id" ref="model_sa_employee_cost_allocation" />
+        <field name="group_id" ref="account.group_account_user" />
+        <field name="operation">crud</field>
+    </record>
+    <record id="rule_employee_cost_company" model="ir.access">
+        <field name="name">Employee costs in active companies</field>
+        <field name="model_id" ref="model_sa_employee_cost" />
+        <field name="domain">[('company_id', 'in', company_ids)]</field>
+        <field name="operation">crud</field>
+    </record>
+    <record id="rule_cost_plan_company" model="ir.access">
+        <field name="name">Employee cost plan for the current company</field>
+        <field name="model_id" ref="model_sa_employee_cost_plan" />
+        <field name="domain">[('company_id', '=', company_id)]</field>
+        <field name="operation">crud</field>
+    </record>
+    <record id="rule_cost_allocation_company" model="ir.access">
+        <field name="name">Employee cost allocation for the current company</field>
+        <field name="model_id" ref="model_sa_employee_cost_allocation" />
+        <field name="domain">[('company_id', '=', company_id)]</field>
+        <field name="operation">crud</field>
+    </record>
+    <record id="employee_cost_company_summary_rule" model="ir.access">
+        <field name="name">Employee cost summary for the current company</field>
+        <field name="model_id" ref="model_sa_employee_cost_bill_summary" />
+        <field name="domain">[('company_id', '=', company_id)]</field>
+        <field name="operation">crud</field>
+    </record>
+</odoo>
